@@ -55,9 +55,18 @@ the harness sends, in slot order, so the two grading executions agree.
   gains; without them the window nets −0.15 SOL. At 2x fees: −0.073 SOL.
   L1 regrade reproduced byte for byte; deterministic across the two
   executions (action_log_sha256 ce7eda41993c3c8039a488ac92f307dcc0173169b78ccbd798033bcf3f66ef76).
-- Stress (20 rebuilt windows): _to be filled after grading_.
-- Honest read: the dev score is a hair below zero. The final is scored on a
-  different, live-collected 6 h window that does not exist yet, so this is a
-  coin flip on profitability, not a proven edge. The entry is submitted
-  because it meets the guardrails, is deterministic, and is the best
-  measured variant on this kit — not because the dev number promises a win.
+- Stress (20 rebuilt windows): median **−0.09 SOL**, p10 −0.16, p90 −0.02;
+  **19 of 20 rebuilt windows lost money**; the dev score sits above 19 of
+  20 copies. The kit warns the dev score is above 90% of the copies and that
+  half or more of them lost money — the dev result leans on this window's own
+  coins.
+- Honest read: the dev score is a hair below zero and the stress median is
+  clearly negative — the same shape as the previous edition (dev +0.0473
+  then, stress median negative). The final is scored on a different,
+  live-collected 6 h window that does not exist yet, so this entry is a coin
+  flip on profitability, leaning negative — not a proven edge. It is the best
+  measured variant on this kit (a window-start-reserves inflow floor was
+  tried and graded worse, −0.0317 SOL; a flat 0.1 SOL stake without the 1%
+  reserve cap graded −0.0071 SOL with 16 rejected orders), it meets the
+  guardrails, and it is deterministic — that, not the dev number, is the
+  reason it is entered.
